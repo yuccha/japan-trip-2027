@@ -1153,6 +1153,26 @@
       padding: 3px 8px;
     }
 
+  
+    /* Metric scale bar styling (light & dark mode) */
+    .leaflet-control-scale-line {
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-top: none;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 5px 2px;
+      line-height: 1.2;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="dark"] .leaflet-control-scale-line {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+
   </style>
 </head>
 <body>
@@ -1368,7 +1388,7 @@
               <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
               <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
               <span class="leg-item"><span class="leg-dot" style="background:#0f766e"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
+              <span class="leg-tip">三地同比例尺 (Zoom 11)・左下角附公制比例尺</span>
             </div>
           </div>
         </div>
@@ -1479,7 +1499,7 @@
               <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
               <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
               <span class="leg-item"><span class="leg-dot" style="background:#0284c7"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
+              <span class="leg-tip">三地同比例尺 (Zoom 11)・左下角附公制比例尺</span>
             </div>
           </div>
         </div>
@@ -1594,7 +1614,7 @@
               <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
               <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
               <span class="leg-item"><span class="leg-dot" style="background:#1d4ed8"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
+              <span class="leg-tip">三地同比例尺 (Zoom 11)・左下角附公制比例尺</span>
             </div>
           </div>
         </div>
@@ -1998,6 +2018,9 @@
           }).addTo(map);
           tileLayers.push(tl);
 
+          // Add metric scale bar (bottom-left)
+          L.control.scale({ metric: true, imperial: false, position: 'bottomleft', maxWidth: 110 }).addTo(map);
+
           const latlngs = [];
           const markers = [];
 
@@ -2039,19 +2062,23 @@
             chipsWrap.appendChild(chip);
           });
 
+          const bounds = L.latLngBounds(latlngs);
+          const center = bounds.getCenter();
+          const UNIFIED_ZOOM = 11;
+
           const resetChip = document.createElement('button');
           resetChip.type = 'button';
           resetChip.className = 'map-chip';
-          resetChip.textContent = '⟲ 總覽';
+          resetChip.textContent = '⟲ 統一比例尺總覽';
           resetChip.addEventListener('click', () => {
             map.closePopup();
-            map.fitBounds(latlngs, { padding: [36, 36] });
+            map.setView(center, UNIFIED_ZOOM, { animate: true });
           });
           chipsWrap.appendChild(resetChip);
 
           el.parentNode.insertBefore(chipsWrap, el.nextSibling);
 
-          map.fitBounds(latlngs, { padding: [36, 36] });
+          map.setView(center, UNIFIED_ZOOM);
         });
       }
 
