@@ -1126,6 +1126,33 @@
       border-color: var(--link-border);
     }
 
+  
+    /* Dark mode filter for free OpenStreetMap tiles (no API key needed) */
+    [data-theme="dark"] .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .leaflet-tile-pane {
+        filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%);
+      }
+    }
+    /* Keep map headers aligned across 3 columns on desktop */
+    @media (min-width: 1121px) {
+      .mini-map-header {
+        min-height: 76px;
+        align-content: flex-start;
+      }
+    }
+    /* Make quick-jump chips even cleaner */
+    .map-quick-chips {
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .map-chip {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -1937,10 +1964,7 @@
       const tileLayers = [];
 
       function getTileUrl() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        return isDark
-          ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-          : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+        return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
       }
 
       // Observe theme attribute changes so map tiles switch dynamically
@@ -1970,8 +1994,7 @@
 
           const tl = L.tileLayer(getTileUrl(), {
             maxZoom: 19,
-            subdomains: 'abcd',
-            attribution: '&copy; OpenStreetMap &copy; CARTO'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
           }).addTo(map);
           tileLayers.push(tl);
 
@@ -1998,9 +2021,9 @@
               .addTo(map)
               .bindPopup(`<b>${p.icon} ${p.name}</b><br>${p.note}<br><a href="${p.url}" target="_blank" rel="noopener">↗ 在 Google Maps 開啟</a>`)
               .bindTooltip(p.name, {
-                permanent: true,
-                direction: 'right',
-                offset: [size / 2 + 4, 0],
+                permanent: false,
+                direction: 'top',
+                offset: [0, -size / 2 - 4],
                 className: 'map-label-tooltip'
               });
             markers.push(m);
@@ -2022,13 +2045,13 @@
           resetChip.textContent = '⟲ 總覽';
           resetChip.addEventListener('click', () => {
             map.closePopup();
-            map.fitBounds(latlngs, { padding: [44, 44] });
+            map.fitBounds(latlngs, { padding: [36, 36] });
           });
           chipsWrap.appendChild(resetChip);
 
           el.parentNode.insertBefore(chipsWrap, el.nextSibling);
 
-          map.fitBounds(latlngs, { padding: [44, 44] });
+          map.fitBounds(latlngs, { padding: [36, 36] });
         });
       }
 
