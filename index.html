@@ -496,26 +496,44 @@
 
     /* Map Link Button */
     a.map-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
+      display: inline;
       color: var(--link-color);
-      background-color: var(--link-bg);
-      padding: 2px 8px;
-      border-radius: 6px;
-      text-decoration: none;
+      background-color: transparent;
+      padding: 0 2px;
+      border-radius: 4px;
+      text-decoration: underline;
+      text-decoration-color: var(--link-border);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
       font-weight: 600;
-      font-size: 0.9em;
-      transition: all 0.18s ease;
-      border: 1px solid var(--link-border);
-      margin: 1px 1px;
+      font-size: 0.96em;
+      transition: all 0.16s ease;
     }
 
     a.map-link:hover {
+      background-color: var(--link-bg);
+      color: var(--link-color);
+      text-decoration-color: var(--link-color);
+    }
+
+    /* Keep action button style specifically for map header link */
+    .mini-map-header a.map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--link-bg);
+      border: 1px solid var(--link-border);
+      text-decoration: none;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .mini-map-header a.map-link:hover {
       background-color: var(--link-hover-bg);
       color: var(--link-hover-text);
       border-color: var(--link-hover-bg);
-      transform: translateY(-1px);
     }
 
     /* Three-column Comparison */
@@ -880,6 +898,8 @@
       margin: 0;
       color: var(--text-sub);
       line-height: 1.6;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     /* Responsive Breakpoints (Tablet & Mobile) */
@@ -974,6 +994,11 @@
       border-top: 2px dashed var(--border);
     }
     .mini-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
     .mini-map-title {
@@ -984,20 +1009,6 @@
     .mini-map-sub {
       font-size: 0.8rem;
       color: var(--text-muted);
-    }
-    .mini-map-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-    }
-    .map-pin {
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .map-pin:hover circle {
-      stroke-width: 3;
-      filter: brightness(1.08);
     }
     .mini-map-legend {
       display: flex;
@@ -1027,19 +1038,9 @@
     @media (max-width: 640px) {
       .leg-tip { margin-left: 0; width: 100%; }
     }
-
-
-    .mini-map-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
     .leaflet-mini-map {
       width: 100%;
-      height: 280px;
+      height: 320px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -1078,6 +1079,51 @@
       padding: 16px;
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+  
+    .map-label-tooltip {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+    }
+    .map-label-tooltip::before {
+      display: none;
+    }
+    [data-theme="dark"] .map-label-tooltip {
+      background: rgba(19, 28, 49, 0.92);
+      color: #f1f5f9;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+    .map-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .map-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .map-chip:hover {
+      background: var(--link-bg);
+      color: var(--link-color);
+      border-color: var(--link-border);
     }
 
   </style>
@@ -1298,23 +1344,6 @@
               <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
             </div>
           </div>
-            <svg viewBox="0 0 360 260" class="mini-map-svg" role="img" aria-label="沖繩那霸／浦添 位置分散度">
-              <rect x="0" y="0" width="360" height="260" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
-              <line x1="40" y1="0" x2="40" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="100" y1="0" x2="100" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="160" y1="0" x2="160" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="220" y1="0" x2="220" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="280" y1="0" x2="280" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="340" y1="0" x2="340" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="40" x2="360" y2="40" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="100" x2="360" y2="100" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="160" x2="360" y2="160" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="220" x2="360" y2="220" stroke="var(--border)" stroke-width="0.6" opacity="0.5" />
-              <path d="M 100 0 C 125 60, 110 130, 80 260 L 0 260 L 0 0 Z" fill="rgba(14,165,233,0.10)" />
-              <line x1="152.3" y1="120.9" x2="117.9" y2="148.2" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="135.1" y="132.6" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">2.9km</text><line x1="152.3" y1="120.9" x2="156.2" y2="107.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><line x1="152.3" y1="120.9" x2="195.9" y2="36.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="174.1" y="76.5" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">6.4km</text><line x1="152.3" y1="120.9" x2="232.1" y2="66.4" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="192.2" y="91.7" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">6.4km</text><line x1="152.3" y1="120.9" x2="124.2" y2="214.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="138.2" y="165.5" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">6.5km</text>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF&amp;query_place_id=ChIJjSyLjsRp5TQRkP5WN6rOTFA" target="_blank" rel="noopener" aria-label="那霸機場">  <g class="map-pin">    <circle cx="117.9" cy="148.2" r="12" fill="#7c3aed" stroke="#ffffff" stroke-width="2" />    <text x="117.9" y="152.2" text-anchor="middle" font-size="11">✈️</text>    <text x="103.9" y="152.2" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">那霸機場</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=LOISIR%20HOTEL%20NAHA&amp;query_place_id=ChIJYY8lZZZp5TQRh56sfvNKeZw" target="_blank" rel="noopener" aria-label="洛希爾飯店">  <g class="map-pin">    <circle cx="152.3" cy="120.9" r="12" fill="#dc2626" stroke="#ffffff" stroke-width="2" />    <text x="152.3" y="124.9" text-anchor="middle" font-size="11">🏨</text>    <text x="167.3" y="124.9" text-anchor="start"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">洛希爾飯店</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%A2%E3%81%AE%E4%B8%8A%E3%83%93%E3%83%BC%E3%83%81&amp;query_place_id=ChIJCW_zD5Bp5TQRngNNmTHsPVg" target="_blank" rel="noopener" aria-label="波之上海灘">  <g class="map-pin">    <circle cx="156.2" cy="97.0" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2" />    <text x="156.2" y="101.0" text-anchor="middle" font-size="9.5">🏖️</text>    <text x="143.2" y="100.0" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">波之上海灘</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BC%E6%B5%A6%E6%B7%BB%E8%A5%BF%E6%B5%B7%E5%B2%B8%20PARCO%20CITY&amp;query_place_id=ChIJxZQf9gpr5TQRwLWyT5Osigc" target="_blank" rel="noopener" aria-label="PARCO CITY">  <g class="map-pin">    <circle cx="195.9" cy="36.0" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2" />    <text x="195.9" y="40.0" text-anchor="middle" font-size="9.5">🛍️</text>    <text x="195.9" y="21.0" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">PARCO CITY</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%A6%E6%B7%BB%E5%A4%A7%E5%85%AC%E5%9C%92&amp;query_place_id=ChIJzwFiZYBs5TQRfOoeh9o5BOY" target="_blank" rel="noopener" aria-label="浦添大公園">  <g class="map-pin">    <circle cx="232.1" cy="66.4" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2" />    <text x="232.1" y="70.4" text-anchor="middle" font-size="9.5">🌳</text>    <text x="232.1" y="88.4" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">浦添大公園</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=DMM%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97%E6%B0%B4%E6%97%8F%E9%A4%A8&amp;query_place_id=ChIJx5aUc7Rp5TQRd7FStKxoa24" target="_blank" rel="noopener" aria-label="DMM＋美麗SUN">  <g class="map-pin">    <circle cx="124.2" cy="214.0" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2" />    <text x="124.2" y="218.0" text-anchor="middle" font-size="9.5">🐠</text>    <text x="138.2" y="218.0" text-anchor="start"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">DMM＋美麗SUN</text>  </g></a>
-              <g>  <line x1="14" y1="242" x2="59.1" y2="242" stroke="var(--text-main)" stroke-width="2" />  <line x1="14" y1="238" x2="14" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <line x1="59.1" y1="238" x2="59.1" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <text x="36.5" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">約 3 km</text></g>
-              <g transform="translate(336, 24)">  <circle r="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />  <text y="3.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">N↑</text></g>
-            </svg>
-            <div class="mini-map-legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>✈️ 機場</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#0f766e"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">點圖標直開 Google Maps</span>
-            </div>
-          </div>
         </div>
       </article>
 
@@ -1424,23 +1453,6 @@
               <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
               <span class="leg-item"><span class="leg-dot" style="background:#0284c7"></span>🎯 景點／海灘</span>
               <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
-            </div>
-          </div>
-            <svg viewBox="0 0 360 260" class="mini-map-svg" role="img" aria-label="宮古島 位置分散度">
-              <rect x="0" y="0" width="360" height="260" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
-              <line x1="40" y1="0" x2="40" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="100" y1="0" x2="100" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="160" y1="0" x2="160" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="220" y1="0" x2="220" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="280" y1="0" x2="280" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="340" y1="0" x2="340" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="40" x2="360" y2="40" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="100" x2="360" y2="100" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="160" x2="360" y2="160" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="220" x2="360" y2="220" stroke="var(--border)" stroke-width="0.6" opacity="0.5" />
-              <rect x="0" y="0" width="360" height="260" fill="rgba(14,165,233,0.08)" /><ellipse cx="220" cy="128" rx="68" ry="86" fill="var(--surface)" stroke="rgba(14,165,233,0.28)" stroke-width="1.5" /><ellipse cx="82" cy="108" rx="34" ry="26" fill="var(--surface)" stroke="rgba(14,165,233,0.28)" stroke-width="1.5" />
-              <line x1="202.9" y1="120.2" x2="88.8" y2="106.3" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="145.8" y="111.2" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">12.6km</text><line x1="202.9" y1="120.2" x2="178.6" y2="138.3" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="190.7" y="127.2" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">3.3km</text><line x1="202.9" y1="120.2" x2="220.0" y2="131.6" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="211.4" y="123.9" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">2.3km</text><line x1="202.9" y1="120.2" x2="210.3" y2="36.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="206.6" y="76.1" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">9.3km</text><line x1="202.9" y1="120.2" x2="193.5" y2="208.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="198.2" y="162.1" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">9.7km</text><line x1="202.9" y1="120.2" x2="261.2" y2="214.0" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="232.0" y="165.1" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">12.1km</text>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8B%E5%9C%B0%E5%B3%B6%E7%A9%BA%E6%B8%AF&amp;query_place_id=ChIJ371Pd_Kr9TQR_2lTZ8TrUkA" target="_blank" rel="noopener" aria-label="下地島機場">  <g class="map-pin">    <circle cx="88.8" cy="106.3" r="12" fill="#7c3aed" stroke="#ffffff" stroke-width="2" />    <text x="88.8" y="110.3" text-anchor="middle" font-size="11">✈️</text>    <text x="88.8" y="130.3" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">下地島機場</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BC%8A%E8%89%AF%E9%83%A8%E5%A4%A7%E6%A9%8B&amp;query_place_id=ChIJSeAsE4hU9DQRS2i4me-63EE" target="_blank" rel="noopener" aria-label="伊良部大橋">  <g class="map-pin">    <circle cx="178.6" cy="138.3" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2" />    <text x="178.6" y="142.3" text-anchor="middle" font-size="9.5">🌉</text>    <text x="166.6" y="153.3" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">伊良部大橋</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%B2%96%E7%B8%84%E5%AE%AE%E5%8F%A4%E5%B3%B6%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&amp;query_place_id=ChIJN_Qy5NRV9DQRwxzcwuf9Gec" target="_blank" rel="noopener" aria-label="宮古島希爾頓">  <g class="map-pin">    <circle cx="202.9" cy="120.2" r="12" fill="#dc2626" stroke="#ffffff" stroke-width="2" />    <text x="202.9" y="124.2" text-anchor="middle" font-size="11">🏨</text>    <text x="188.9" y="112.2" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">宮古島希爾頓</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B3%B6%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%84%E3%81%93&amp;query_place_id=ChIJBedbNXJU9DQRtQXKX09HOPw" target="_blank" rel="noopener" aria-label="島之驛 Miyako">  <g class="map-pin">    <circle cx="220.0" cy="131.6" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2" />    <text x="220.0" y="135.6" text-anchor="middle" font-size="9.5">🛍️</text>    <text x="233.0" y="135.6" text-anchor="start"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">島之驛 Miyako</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%8F%A4%E5%B3%B6%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92&amp;query_place_id=ChIJTSckrXZS9DQRbFonbpVLAx4" target="_blank" rel="noopener" aria-label="海中公園">  <g class="map-pin">    <circle cx="210.3" cy="36.0" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2" />    <text x="210.3" y="40.0" text-anchor="middle" font-size="9.5">🐠</text>    <text x="224.3" y="40.0" text-anchor="start"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">海中公園</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8E%E9%82%A3%E8%A6%87%E5%89%8D%E6%B5%9C%E3%83%93%E3%83%BC%E3%83%81&amp;query_place_id=ChIJOfnsBJBV9DQRA0W-m-UpUUo" target="_blank" rel="noopener" aria-label="前濱海灘">  <g class="map-pin">    <circle cx="193.5" cy="208.0" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2" />    <text x="193.5" y="212.0" text-anchor="middle" font-size="9.5">🏖️</text>    <text x="180.5" y="212.0" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">前濱海灘</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%82%AE%E3%83%A9%E9%BB%84%E9%87%91%E6%B8%A9%E6%B3%89&amp;query_place_id=ChIJWck7wzlW9DQRDXvZ2nrJDko" target="_blank" rel="noopener" aria-label="黃金溫泉">  <g class="map-pin">    <circle cx="261.2" cy="214.0" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2" />    <text x="261.2" y="218.0" text-anchor="middle" font-size="9.5">♨️</text>    <text x="261.2" y="236.0" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">黃金溫泉</text>  </g></a>
-              <g>  <line x1="14" y1="242" x2="59.7" y2="242" stroke="var(--text-main)" stroke-width="2" />  <line x1="14" y1="238" x2="14" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <line x1="59.7" y1="238" x2="59.7" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <text x="36.8" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">約 5 km</text></g>
-              <g transform="translate(336, 24)">  <circle r="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />  <text y="3.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">N↑</text></g>
-            </svg>
-            <div class="mini-map-legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>✈️ 機場</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#0284c7"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">點圖標直開 Google Maps</span>
             </div>
           </div>
         </div>
@@ -1556,23 +1568,6 @@
               <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
               <span class="leg-item"><span class="leg-dot" style="background:#1d4ed8"></span>🎯 景點／海灘</span>
               <span class="leg-tip">可縮放拖曳・點圖標看名稱與直開導航</span>
-            </div>
-          </div>
-            <svg viewBox="0 0 360 260" class="mini-map-svg" role="img" aria-label="福岡百道海濱 位置分散度">
-              <rect x="0" y="0" width="360" height="260" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
-              <line x1="40" y1="0" x2="40" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="100" y1="0" x2="100" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="160" y1="0" x2="160" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="220" y1="0" x2="220" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="280" y1="0" x2="280" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="340" y1="0" x2="340" y2="260" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="40" x2="360" y2="40" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="100" x2="360" y2="100" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="160" x2="360" y2="160" stroke="var(--border)" stroke-width="0.6" opacity="0.5" /><line x1="0" y1="220" x2="360" y2="220" stroke="var(--border)" stroke-width="0.6" opacity="0.5" />
-              <path d="M 0 0 L 360 0 L 360 52 C 250 75, 160 88, 0 92 Z" fill="rgba(14,165,233,0.10)" />
-              <line x1="69.2" y1="77.4" x2="304.0" y2="107.2" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="186.6" y="90.3" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">8.5km</text><line x1="69.2" y1="77.4" x2="46.0" y2="83.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><line x1="69.2" y1="77.4" x2="78.2" y2="78.3" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><line x1="69.2" y1="77.4" x2="150.9" y2="146.5" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="110.0" y="109.9" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">3.9km</text><line x1="69.2" y1="77.4" x2="274.6" y2="172.6" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.85" /><text x="171.9" y="123.0" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-weight="600">8.1km</text>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&amp;query_place_id=ChIJrQFpQhaQQTURtx9OWEZ_5hY" target="_blank" rel="noopener" aria-label="福岡機場">  <g class="map-pin">    <circle cx="304.0" cy="107.2" r="12" fill="#7c3aed" stroke="#ffffff" stroke-width="2" />    <text x="304.0" y="111.2" text-anchor="middle" font-size="11">✈️</text>    <text x="290.0" y="99.2" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">福岡機場</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E7%A6%8F%E5%B2%A1%E3%82%B7%E3%83%BC%E3%83%9B%E3%83%BC%E3%82%AF&amp;query_place_id=ChIJNbSQrVKSQTURMqlkgfyJtjs" target="_blank" rel="noopener" aria-label="海鷹希爾頓">  <g class="map-pin">    <circle cx="69.2" cy="77.4" r="12" fill="#dc2626" stroke="#ffffff" stroke-width="2" />    <text x="69.2" y="81.4" text-anchor="middle" font-size="11">🏨</text>    <text x="69.2" y="62.4" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">海鷹希爾頓</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%82%E3%82%82%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92&amp;query_place_id=ChIJVySQW6qTQTUR1FtUfzDxrNA" target="_blank" rel="noopener" aria-label="百道公園">  <g class="map-pin">    <circle cx="28.0" cy="89.5" r="10" fill="#1d4ed8" stroke="#ffffff" stroke-width="2" />    <text x="28.0" y="93.5" text-anchor="middle" font-size="9.5">🏖️</text>    <text x="28.0" y="111.5" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">百道公園</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=MARK%20IS%20%E7%A6%8F%E5%B2%A1%E3%82%82%E3%82%82%E3%81%A1&amp;query_place_id=ChIJx0YIukySQTURTcj52BPDl3c" target="_blank" rel="noopener" aria-label="MARK IS＋teamLab">  <g class="map-pin">    <circle cx="100.2" cy="82.3" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2" />    <text x="100.2" y="86.3" text-anchor="middle" font-size="9.5">🛍️</text>    <text x="100.2" y="104.3" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">MARK IS＋teamLab</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8B%95%E6%A4%8D%E7%89%A9%E5%9C%92&amp;query_place_id=ChIJQ4Nrq2KRQTURnCVRP5l3ZVs" target="_blank" rel="noopener" aria-label="福岡市動植物園">  <g class="map-pin">    <circle cx="150.9" cy="146.5" r="10" fill="#1d4ed8" stroke="#ffffff" stroke-width="2" />    <text x="150.9" y="150.5" text-anchor="middle" font-size="9.5">🦁</text>    <text x="150.9" y="168.5" text-anchor="middle"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">福岡市動植物園</text>  </g></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1&amp;query_place_id=ChIJEdlnmueRQTURANHkHiY3d-U" target="_blank" rel="noopener" aria-label="LaLaport 福岡">  <g class="map-pin">    <circle cx="274.6" cy="172.6" r="10" fill="#d97706" stroke="#ffffff" stroke-width="2" />    <text x="274.6" y="176.6" text-anchor="middle" font-size="9.5">🛍️</text>    <text x="261.6" y="187.6" text-anchor="end"       font-size="9.5" font-weight="700" fill="var(--text-main)"       paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">LaLaport 福岡</text>  </g></a>
-              <g>  <line x1="14" y1="242" x2="69.6" y2="242" stroke="var(--text-main)" stroke-width="2" />  <line x1="14" y1="238" x2="14" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <line x1="69.6" y1="238" x2="69.6" y2="244" stroke="var(--text-main)" stroke-width="1.5" />  <text x="41.8" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">約 2 km</text></g>
-              <g transform="translate(336, 24)">  <circle r="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />  <text y="3.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-sub)">N↑</text></g>
-            </svg>
-            <div class="mini-map-legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>✈️ 機場</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>🏨 住宿</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>🛍️ 採買</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#1d4ed8"></span>🎯 景點／海灘</span>
-              <span class="leg-tip">點圖標直開 Google Maps</span>
             </div>
           </div>
         </div>
@@ -1903,11 +1898,11 @@
           hotelIdx: 1,
           points: [
             { name: '那霸機場', icon: '✈️', cat: 'airport', lat: 26.1958, lon: 127.6458, note: '距飯店車程約 8 分', url: 'https://www.google.com/maps/search/?api=1&query=%E9%82%A3%E8%A6%87%E7%A9%BA%E6%B8%AF&query_place_id=ChIJjSyLjsRp5TQRkP5WN6rOTFA' },
-            { name: '那霸洛希爾飯店', icon: '🏨', cat: 'hotel', lat: 26.2122, lon: 127.6687, note: '住宿基地（天然溫泉｜泳池整修中）', url: 'https://www.google.com/maps/search/?api=1&query=LOISIR%20HOTEL%20NAHA&query_place_id=ChIJYY8lZZZp5TQRh56sfvNKeZw' },
+            { name: '那霸洛希爾', icon: '🏨', cat: 'hotel', lat: 26.2122, lon: 127.6687, note: '住宿基地（天然溫泉｜泳池整修中）', url: 'https://www.google.com/maps/search/?api=1&query=LOISIR%20HOTEL%20NAHA&query_place_id=ChIJYY8lZZZp5TQRh56sfvNKeZw' },
             { name: '波之上海灘', icon: '🏖️', cat: 'spot', lat: 26.2206, lon: 127.6713, note: 'Day 1 傍晚玩沙', url: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%A2%E3%81%AE%E4%B8%8A%E3%83%93%E3%83%BC%E3%83%81&query_place_id=ChIJCW_zD5Bp5TQRngNNmTHsPVg' },
             { name: 'PARCO CITY', icon: '🛍️', cat: 'shop', lat: 26.2633, lon: 127.6978, note: 'Day 2 阿卡將＋3COINS', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BC%E6%B5%A6%E6%B7%BB%E8%A5%BF%E6%B5%B7%E5%B2%B8%20PARCO%20CITY&query_place_id=ChIJxZQf9gpr5TQRwLWyT5Osigc' },
             { name: '浦添大公園', icon: '🌳', cat: 'spot', lat: 26.2450, lon: 127.7219, note: 'Day 4 0～3歲專區', url: 'https://www.google.com/maps/search/?api=1&query=%E6%B5%A6%E6%B7%BB%E5%A4%A7%E5%85%AC%E5%9C%92&query_place_id=ChIJzwFiZYBs5TQRfOoeh9o5BOY' },
-            { name: 'DMM＋美麗SUN海灘', icon: '🐠', cat: 'spot', lat: 26.1562, lon: 127.6500, note: 'Day 3 水族館與海灘', url: 'https://www.google.com/maps/search/?api=1&query=DMM%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97%E6%B0%B4%E6%97%8F%E9%A4%A8&query_place_id=ChIJx5aUc7Rp5TQRd7FStKxoa24' }
+            { name: 'DMM＋美麗SUN', icon: '🐠', cat: 'spot', lat: 26.1562, lon: 127.6500, note: 'Day 3 水族館與海灘', url: 'https://www.google.com/maps/search/?api=1&query=DMM%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97%E6%B0%B4%E6%97%8F%E9%A4%A8&query_place_id=ChIJx5aUc7Rp5TQRd7FStKxoa24' }
           ]
         },
         {
@@ -1919,9 +1914,9 @@
             { name: '伊良部大橋', icon: '🌉', cat: 'spot', lat: 24.7950, lon: 125.2420, note: '跨海大橋絕景', url: 'https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E8%89%AF%E9%83%A8%E5%A4%A7%E6%A9%8B&query_place_id=ChIJSeAsE4hU9DQRS2i4me-63EE' },
             { name: '宮古島希爾頓', icon: '🏨', cat: 'hotel', lat: 24.8129, lon: 125.2683, note: '住宿基地（溫水池＋Kids Club）', url: 'https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%B2%96%E7%B8%84%E5%AE%AE%E5%8F%A4%E5%B3%B6%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&query_place_id=ChIJN_Qy5NRV9DQRwxzcwuf9Gec' },
             { name: '島之驛 Miyako', icon: '🛍️', cat: 'shop', lat: 24.8016, lon: 125.2869, note: '農產伴手禮補給', url: 'https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E3%81%AE%E9%A7%85%E3%81%BF%E3%82%84%E3%81%93&query_place_id=ChIJBedbNXJU9DQRtQXKX09HOPw' },
-            { name: '宮古島海中公園', icon: '🐠', cat: 'spot', lat: 24.8963, lon: 125.2764, note: '不下水看海底熱帶魚', url: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%8F%A4%E5%B3%B6%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92&query_place_id=ChIJTSckrXZS9DQRbFonbpVLAx4' },
-            { name: '與那霸前濱海灘', icon: '🏖️', cat: 'spot', lat: 24.7259, lon: 125.2582, note: '絕美細白沙海灘', url: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%8E%E9%82%A3%E8%A6%87%E5%89%8D%E6%B5%9C%E3%83%93%E3%83%BC%E3%83%81&query_place_id=ChIJOfnsBJBV9DQRA0W-m-UpUUo' },
-            { name: 'SHIGIRA 黃金溫泉', icon: '♨️', cat: 'spot', lat: 24.7200, lon: 125.3315, note: '露天池與湯屋放鬆', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%82%AE%E3%83%A9%E9%BB%84%E9%87%91%E6%B8%A9%E6%B3%89&query_place_id=ChIJWck7wzlW9DQRDXvZ2nrJDko' }
+            { name: '海中公園', icon: '🐠', cat: 'spot', lat: 24.8963, lon: 125.2764, note: '不下水看海底熱帶魚', url: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%8F%A4%E5%B3%B6%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92&query_place_id=ChIJTSckrXZS9DQRbFonbpVLAx4' },
+            { name: '前濱海灘', icon: '🏖️', cat: 'spot', lat: 24.7259, lon: 125.2582, note: '絕美細白沙海灘', url: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%8E%E9%82%A3%E8%A6%87%E5%89%8D%E6%B5%9C%E3%83%93%E3%83%BC%E3%83%81&query_place_id=ChIJOfnsBJBV9DQRA0W-m-UpUUo' },
+            { name: '黃金溫泉', icon: '♨️', cat: 'spot', lat: 24.7200, lon: 125.3315, note: '露天池與湯屋放鬆', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%82%AE%E3%83%A9%E9%BB%84%E9%87%91%E6%B8%A9%E6%B3%89&query_place_id=ChIJWck7wzlW9DQRDXvZ2nrJDko' }
           ]
         },
         {
@@ -1930,14 +1925,30 @@
           hotelIdx: 1,
           points: [
             { name: '福岡機場', icon: '✈️', cat: 'airport', lat: 33.5859, lon: 130.4511, note: '距飯店車程約 20 分', url: 'https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&query_place_id=ChIJrQFpQhaQQTURtx9OWEZ_5hY' },
-            { name: '福岡海鷹希爾頓', icon: '🏨', cat: 'hotel', lat: 33.5956, lon: 130.3600, note: '住宿基地（天橋連通 MARK IS）', url: 'https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E7%A6%8F%E5%B2%A1%E3%82%B7%E3%83%BC%E3%83%9B%E3%83%BC%E3%82%AF&query_place_id=ChIJNbSQrVKSQTURMqlkgfyJtjs' },
-            { name: '海濱百道公園', icon: '🏖️', cat: 'spot', lat: 33.5936, lon: 130.3510, note: 'Day 1 夕陽海濱散步', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%82%E3%82%82%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92&query_place_id=ChIJVySQW6qTQTUR1FtUfzDxrNA' },
-            { name: 'MARK IS＋teamLab', icon: '🛍️', cat: 'shop', lat: 33.5953, lon: 130.3635, note: '天橋步行 5 分全室內', url: 'https://www.google.com/maps/search/?api=1&query=MARK%20IS%20%E7%A6%8F%E5%B2%A1%E3%82%82%E3%82%82%E3%81%A1&query_place_id=ChIJx0YIukySQTURTcj52BPDl3c' },
-            { name: '福岡市動植物園', icon: '🦁', cat: 'spot', lat: 33.5731, lon: 130.3917, note: '週一休園｜Day 3 前往', url: 'https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8B%95%E6%A4%8D%E7%89%A9%E5%9C%92&query_place_id=ChIJQ4Nrq2KRQTURnCVRP5l3ZVs' },
-            { name: 'LaLaport 福岡', icon: '🛍️', cat: 'shop', lat: 33.5646, lon: 130.4397, note: 'Day 2 阿卡將＋3COINS', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1&query_place_id=ChIJEdlnmueRQTURANHkHiY3d-U' }
+            { name: '海鷹希爾頓', icon: '🏨', cat: 'hotel', lat: 33.5956, lon: 130.3600, note: '住宿基地（天橋連通 MARK IS）', url: 'https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E7%A6%8F%E5%B2%A1%E3%82%B7%E3%83%BC%E3%83%9B%E3%83%BC%E3%82%AF&query_place_id=ChIJNbSQrVKSQTURMqlkgfyJtjs' },
+            { name: '百道海濱', icon: '🏖️', cat: 'spot', lat: 33.5936, lon: 130.3510, note: 'Day 1 夕陽海濱散步', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%82%E3%82%82%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92&query_place_id=ChIJVySQW6qTQTUR1FtUfzDxrNA' },
+            { name: 'MARK IS', icon: '🛍️', cat: 'shop', lat: 33.5953, lon: 130.3635, note: '天橋步行 5 分全室內', url: 'https://www.google.com/maps/search/?api=1&query=MARK%20IS%20%E7%A6%8F%E5%B2%A1%E3%82%82%E3%82%82%E3%81%A1&query_place_id=ChIJx0YIukySQTURTcj52BPDl3c' },
+            { name: '動植物園', icon: '🦁', cat: 'spot', lat: 33.5731, lon: 130.3917, note: '週一休園｜Day 3 前往', url: 'https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8B%95%E6%A4%8D%E7%89%A9%E5%9C%92&query_place_id=ChIJQ4Nrq2KRQTURnCVRP5l3ZVs' },
+            { name: 'LaLaport', icon: '🛍️', cat: 'shop', lat: 33.5646, lon: 130.4397, note: 'Day 2 阿卡將＋3COINS', url: 'https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1&query_place_id=ChIJEdlnmueRQTURANHkHiY3d-U' }
           ]
         }
       ];
+
+      const tileLayers = [];
+
+      function getTileUrl() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        return isDark
+          ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+          : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+      }
+
+      // Observe theme attribute changes so map tiles switch dynamically
+      const observer = new MutationObserver(() => {
+        const url = getTileUrl();
+        tileLayers.forEach(tl => tl.setUrl(url));
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
       function initInteractiveMaps() {
         if (typeof L === 'undefined') {
@@ -1957,45 +1968,67 @@
             zoomControl: true
           });
 
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 18,
-            attribution: '&copy; OpenStreetMap'
+          const tl = L.tileLayer(getTileUrl(), {
+            maxZoom: 19,
+            subdomains: 'abcd',
+            attribution: '&copy; OpenStreetMap &copy; CARTO'
           }).addTo(map);
+          tileLayers.push(tl);
 
-          const hotel = cfg.points[cfg.hotelIdx];
           const latlngs = [];
+          const markers = [];
 
-          // Dashed reference lines from hotel to other points
+          // Create quick-jump chips bar below the map
+          const chipsWrap = document.createElement('div');
+          chipsWrap.className = 'map-quick-chips';
+
           cfg.points.forEach((p, idx) => {
             latlngs.push([p.lat, p.lon]);
-            if (idx !== cfg.hotelIdx) {
-              L.polyline([[hotel.lat, hotel.lon], [p.lat, p.lon]], {
-                color: cfg.color,
-                weight: 1.8,
-                opacity: 0.45,
-                dashArray: '4, 6'
-              }).addTo(map);
-            }
-          });
-
-          // Custom emoji markers
-          cfg.points.forEach(p => {
             const bg = catColor[p.cat] || cfg.color;
-            const size = (p.cat === 'hotel' || p.cat === 'airport') ? 30 : 26;
+            const size = (p.cat === 'hotel' || p.cat === 'airport') ? 28 : 24;
             const icon = L.divIcon({
               className: '',
-              html: `<div class="custom-map-pin" style="width:${size}px;height:${size}px;background:${bg};">${p.icon}</div>`,
+              html: `<div class="custom-map-pin" style="width:${size}px;height:${size}px;background:${bg};font-size:${size > 24 ? 13 : 11}px;">${p.icon}</div>`,
               iconSize: [size, size],
               iconAnchor: [size / 2, size / 2],
               popupAnchor: [0, -size / 2]
             });
 
-            L.marker([p.lat, p.lon], { icon })
+            const m = L.marker([p.lat, p.lon], { icon })
               .addTo(map)
-              .bindPopup(`<b>${p.icon} ${p.name}</b><br>${p.note}<br><a href="${p.url}" target="_blank" rel="noopener">↗ 在 Google Maps 開啟</a>`);
+              .bindPopup(`<b>${p.icon} ${p.name}</b><br>${p.note}<br><a href="${p.url}" target="_blank" rel="noopener">↗ 在 Google Maps 開啟</a>`)
+              .bindTooltip(p.name, {
+                permanent: true,
+                direction: 'right',
+                offset: [size / 2 + 4, 0],
+                className: 'map-label-tooltip'
+              });
+            markers.push(m);
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'map-chip';
+            chip.textContent = `${p.icon} ${p.name}`;
+            chip.addEventListener('click', () => {
+              map.flyTo([p.lat, p.lon], 14, { duration: 0.6 });
+              m.openPopup();
+            });
+            chipsWrap.appendChild(chip);
           });
 
-          map.fitBounds(latlngs, { padding: [26, 26] });
+          const resetChip = document.createElement('button');
+          resetChip.type = 'button';
+          resetChip.className = 'map-chip';
+          resetChip.textContent = '⟲ 總覽';
+          resetChip.addEventListener('click', () => {
+            map.closePopup();
+            map.fitBounds(latlngs, { padding: [44, 44] });
+          });
+          chipsWrap.appendChild(resetChip);
+
+          el.parentNode.insertBefore(chipsWrap, el.nextSibling);
+
+          map.fitBounds(latlngs, { padding: [44, 44] });
         });
       }
 
